@@ -1,0 +1,1 @@
+module.exports={content:["./app/**/*.{ts,tsx}"],theme:{extend:{colors:{ink:"#0F172A",cobalt:"#1D4ED8",lime2:"#65A30D",mist:"#F1F5F9"},fontFamily:{sans:["IBM Plex Sans","system-ui","sans-serif"],mono:["IBM Plex Mono","monospace"]}}}};

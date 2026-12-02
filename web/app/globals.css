@@ -1,0 +1,6 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600;700&display=swap');
+@tailwind base;@tailwind components;@tailwind utilities;
+body{@apply bg-mist text-ink font-sans}
+:focus-visible{outline:3px solid #65A30D;outline-offset:2px}
+
+.erp-shell{background:#f1f5f9;min-height:100vh}.erp-sidebar{background:#10233d;flex-shrink:0}.erp-content{min-width:0;padding:28px}.erp-header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px;padding:20px 24px;background:white;border-radius:16px;border:1px solid #e2e8f0}.erp-toolbar{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}.erp-content .rounded-2xl{border:1px solid #e2e8f0;box-shadow:0 4px 16px #10233d09;overflow-x:auto}.erp-content table{width:100%;border-collapse:collapse;font-size:14px;margin-top:14px}.erp-content th{background:#f1f5f9;text-align:left;color:#475569}.erp-content th,.erp-content td{padding:12px;border-bottom:1px solid #e2e8f0}.erp-content tr:hover td{background:#f8fafc}.erp-content button:hover{filter:brightness(.92)}@media(max-width:767px){.erp-content{padding:12px}.erp-header{padding:12px}.erp-header h1{font-size:22px}}

@@ -1,0 +1,32 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r ai-service/requirements.txt && cd ai-service && pytest -q
+  api:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env: { POSTGRES_USER: erp, POSTGRES_PASSWORD: ci, POSTGRES_DB: enterprisex }
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 5s --health-retries 10
+    env: { DATABASE_URL: "postgres://erp:ci@localhost:5432/enterprisex", JWT_SECRET: ci-secret, ADMIN_EMAIL: admin@enterprisex.test, ALLOW_FAULT: "1", PORT: "9101" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: PGPASSWORD=ci psql -h localhost -U erp -d enterprisex -f db/init.sql
+      - run: cd api && npm install && npm audit --omit=dev --audit-level=high
+      - run: cd api && (node src/index.js &) && sleep 4 && npm run test:capstone
+  docker-build:
+    runs-on: ubuntu-latest
+    needs: [python, api]
+    steps:
+      - uses: actions/checkout@v4
+      - run: cp .env.example .env && docker compose build
